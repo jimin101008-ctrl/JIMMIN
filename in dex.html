@@ -1,0 +1,902 @@
+<!DOCTYPE html>
+<html lang="ko" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Blockfolio — A Creative Voxel Portfolio</title>
+  
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  
+  <!-- Google Fonts: Inter & Pixel/Block Display Font (Silkscreen / Press Start 2P) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Silkscreen:wght@400;700&display=swap" rel="stylesheet">
+
+  <!-- Tailwind Custom Configuration matching DESIGN.md Tokens -->
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            'primary-green': '#6BAF5D',
+            'primary-dark': '#5D8A3C',
+            'primary-hover': '#4E7631',
+            'earth-brown': '#B57A4E',
+            'sky-blue': '#A7D8FF',
+            'bg-cream': '#F5E6D3',
+            'surface-light': '#FAF8F5',
+            'surface-white': '#F9FAFB',
+            'text-primary': '#1E221D',
+            'text-secondary': '#5C615A',
+            'border-subtle': '#E2DDD5',
+          },
+          fontFamily: {
+            'pixel': ['"Silkscreen"', 'monospace'],
+            'sans': ['"Inter"', 'sans-serif'],
+          },
+          boxShadow: {
+            'soft-card': '0 10px 25px -5px rgba(30, 34, 29, 0.08)',
+            'frame': '0 25px 60px -15px rgba(30, 34, 29, 0.18)',
+            'circle-btn': '0 4px 12px rgba(0, 0, 0, 0.08)',
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    /* Custom Voxel / Pixel & Organic Curve Styles */
+    body {
+      font-family: 'Inter', sans-serif;
+      background-color: #DCEEFF;
+      color: #1E221D;
+      overflow-x: hidden;
+    }
+
+    .font-pixel-display {
+      font-family: 'Silkscreen', monospace;
+      letter-spacing: -0.04em;
+    }
+
+    /* Blurred Voxel Environment Backdrop */
+    .voxel-backdrop {
+      background: linear-gradient(180deg, #A7D8FF 0%, #D9EEFF 40%, #8BC34A 75%, #5D8A3C 100%);
+      position: fixed;
+      inset: 0;
+      z-index: -1;
+      overflow: hidden;
+    }
+
+    /* Subtle floating animation for clouds & voxel elements */
+    @keyframes floatSlow {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-6px); }
+    }
+    .animate-float-slow {
+      animation: floatSlow 5s ease-in-out infinite;
+    }
+
+    /* Custom Scrollbar for Carousel */
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+
+    /* Pixel Crisp Rendering for SVGs */
+    .crisp-edges {
+      shape-rendering: crispEdges;
+    }
+  </style>
+</head>
+<body class="antialiased selection:bg-primary-green selection:text-white py-4 px-3 sm:py-8 sm:px-6 lg:py-10 lg:px-8">
+
+  <!-- Decorative Blurred Voxel Background Environment -->
+  <div class="voxel-backdrop pointer-events-none">
+    <!-- Decorative Voxel Clouds & Trees in Background -->
+    <div class="absolute top-6 left-10 w-36 h-12 bg-white/80 rounded-sm blur-[2px]"></div>
+    <div class="absolute top-14 left-24 w-24 h-8 bg-white/70 rounded-sm blur-[2px]"></div>
+    <div class="absolute top-4 right-16 w-44 h-14 bg-white/80 rounded-sm blur-[2px]"></div>
+    
+    <!-- Top Right Voxel Foliage Canopy -->
+    <div class="hidden md:block absolute -top-6 -right-6 w-80 h-44 opacity-90 blur-[1px]">
+      <svg viewBox="0 0 200 110" class="w-full h-full crisp-edges">
+        <rect x="130" y="30" width="24" height="80" fill="#795548"/>
+        <rect x="154" y="45" width="20" height="65" fill="#5D4037"/>
+        <rect x="70" y="0" width="130" height="35" fill="#7CB342"/>
+        <rect x="90" y="25" width="110" height="30" fill="#689F38"/>
+        <rect x="50" y="10" width="40" height="25" fill="#8BC34A"/>
+        <rect x="115" y="45" width="45" height="20" fill="#558B2F"/>
+      </svg>
+    </div>
+
+    <!-- Bottom Voxel Terrain Blur -->
+    <div class="absolute bottom-0 inset-x-0 h-48 bg-gradient-to-t from-[#4E7631]/60 via-[#6BAF5D]/30 to-transparent blur-md"></div>
+  </div>
+
+  <!-- MAIN FRAME CONTAINER (Design System: rounded-[28px], bg-surface-light) -->
+  <main class="max-w-[1140px] mx-auto bg-surface-light rounded-[28px] shadow-frame overflow-hidden border border-white/60 relative">
+
+    <!-- ==================== 1. HERO & HEADER WRAPPER ==================== -->
+    <div class="relative bg-gradient-to-b from-[#EBF5FF] via-[#F2F8FF] to-[#E3F1FF] pt-5 sm:pt-7">
+      
+      <!-- Navigation Bar -->
+      <header class="relative z-20 max-w-6xl mx-auto px-5 sm:px-10 flex items-center justify-between">
+        <!-- Left: 3D Grass Block Icon + Brand Logo -->
+        <a href="#" class="flex items-center gap-2.5 group focus:outline-none">
+          <!-- Custom Isometric 3D Voxel Grass Block SVG -->
+          <svg class="w-8 h-8 transition-transform duration-300 group-hover:scale-110 group-hover:-rotate-3" viewBox="0 0 40 40" fill="none">
+            <!-- Top Grass Face -->
+            <polygon points="20,4 36,12 20,20 4,12" fill="#7EC850"/>
+            <polygon points="20,4 28,8 20,12 12,8" fill="#8FD660"/>
+            <!-- Left Dirt + Grass Edge -->
+            <polygon points="4,12 20,20 20,36 4,28" fill="#9C663B"/>
+            <polygon points="4,12 20,20 20,25 15,22.5 15,24.5 10,22 10,19.5 4,16.5" fill="#6BAF5D"/>
+            <!-- Right Darker Dirt + Grass Edge -->
+            <polygon points="20,20 36,12 36,28 20,36" fill="#7D4E2B"/>
+            <polygon points="20,20 36,12 36,16.5 31,19 31,21.5 25,24.5 25,22 20,24.5" fill="#558B2F"/>
+            <!-- Pixel Texture Dots -->
+            <rect x="8" y="24" width="3" height="3" fill="#7D4E2B"/>
+            <rect x="14" y="29" width="3" height="3" fill="#B57A4E"/>
+            <rect x="26" y="26" width="3" height="3" fill="#633C1F"/>
+          </svg>
+          <span class="font-bold text-xl tracking-tight text-text-primary">Blockfolio</span>
+        </a>
+
+        <!-- Center: Desktop Nav Links -->
+        <nav class="hidden md:flex items-center gap-8 text-[14px] font-medium text-text-secondary">
+          <a href="#home" class="text-text-primary font-semibold hover:text-primary-green transition-colors">Home</a>
+          <a href="#projects" class="hover:text-text-primary transition-colors">Projects</a>
+          <a href="#about" class="hover:text-text-primary transition-colors">About</a>
+          <a href="#journal" class="hover:text-text-primary transition-colors">Journal</a>
+          <a href="#contact" class="hover:text-text-primary transition-colors">Contact</a>
+        </nav>
+
+        <!-- Right: Primary CTA Pill Button + Mobile Menu Button -->
+        <div class="flex items-center gap-3">
+          <button onclick="openContactModal()" class="bg-primary-dark hover:bg-primary-hover text-white text-[13px] sm:text-[14px] font-medium px-5 py-2.5 rounded-full transition-all duration-200 hover:-translate-y-0.5 shadow-sm flex items-center gap-1.5">
+            <span>Let's Build</span>
+            <span class="text-xs">↗</span>
+          </button>
+          
+          <!-- Mobile Hamburger -->
+          <button id="mobile-menu-btn" aria-label="Toggle Menu" class="md:hidden p-2 rounded-full bg-white/80 text-text-primary hover:bg-white transition">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/>
+            </svg>
+          </button>
+        </div>
+      </header>
+
+      <!-- Mobile Dropdown Navigation -->
+      <div id="mobile-menu" class="hidden md:hidden mx-5 mt-3 p-4 bg-white/95 backdrop-blur-md rounded-2xl shadow-soft-card border border-border-subtle z-30 relative">
+        <div class="flex flex-col space-y-3 text-sm font-medium text-text-secondary">
+          <a href="#home" class="text-text-primary font-semibold py-1">Home</a>
+          <a href="#projects" class="hover:text-primary-green py-1">Projects</a>
+          <a href="#about" class="hover:text-primary-green py-1">About</a>
+          <a href="#journal" class="hover:text-primary-green py-1">Journal</a>
+          <a href="#contact" class="hover:text-primary-green py-1">Contact</a>
+        </div>
+      </div>
+
+      <!-- Hero Content & Voxel Panorama -->
+      <section id="home" class="relative pt-8 sm:pt-12 pb-20 sm:pb-28 px-5 sm:px-10 max-w-6xl mx-auto">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+          
+          <!-- Left Hero Copy (5 cols on lg) -->
+          <div class="lg:col-span-5 relative z-20">
+            <!-- Eyebrow Label -->
+            <p class="text-[11px] font-semibold tracking-[0.16em] uppercase text-text-secondary mb-3">
+              A CREATIVE PORTFOLIO
+            </p>
+
+            <!-- Hero H1 Stack -->
+            <h1 class="font-pixel-display text-[40px] sm:text-[52px] leading-[1.12] text-text-primary mb-5">
+              <span class="block">Build</span>
+              <span class="block">Create</span>
+              <span class="inline-flex items-start text-primary-green">
+                Explore
+                <!-- 3 Pixel Leaf Accent -->
+                <svg class="w-6 h-6 ml-1.5 -mt-1 text-primary-green crisp-edges" viewBox="0 0 24 24" fill="currentColor">
+                  <rect x="4" y="12" width="4" height="4"/>
+                  <rect x="8" y="8" width="4" height="4"/>
+                  <rect x="14" y="4" width="4" height="6"/>
+                  <rect x="14" y="14" width="6" height="4"/>
+                </svg>
+              </span>
+            </h1>
+
+            <!-- Sub Description -->
+            <p class="text-[15px] leading-[1.65] text-text-secondary max-w-sm mb-7">
+              A portfolio crafted with the spirit of creativity, exploration and <strong class="font-semibold text-text-primary">building</strong> new ideas.
+            </p>
+
+            <!-- Action Buttons Row -->
+            <div class="flex flex-wrap items-center gap-4">
+              <a href="#projects" class="bg-primary-dark hover:bg-primary-hover text-white text-[14px] font-medium px-6 py-3 rounded-full transition-all duration-200 hover:-translate-y-0.5 shadow-sm inline-flex items-center gap-2">
+                <span>Explore Projects</span>
+                <span>→</span>
+              </a>
+
+              <button onclick="openReelModal()" class="group inline-flex items-center gap-2.5 text-[14px] font-medium text-text-primary hover:text-primary-dark transition-colors py-1.5 px-2 rounded-full">
+                <span class="w-10 h-10 rounded-full border border-text-primary/80 group-hover:border-primary-dark group-hover:bg-primary-dark group-hover:text-white flex items-center justify-center transition-all shadow-circle-btn bg-white/70">
+                  <svg class="w-3.5 h-3.5 ml-0.5" fill="currentColor" viewBox="0 0 20 20">
+                    <path d="M6.3 2.841A1.5 1.5 0 004 4.11V15.89a1.5 1.5 0 002.3 1.269l9.344-5.89a1.5 1.5 0 000-2.538L6.3 2.84z"/>
+                  </svg>
+                </span>
+                <span>Watch Reel</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Right/Background Voxel World Illustration (7 cols on lg) -->
+          <div class="lg:col-span-7 relative z-10 mt-4 lg:mt-0">
+            <!-- Rich Voxel Landscape Scene SVG (Castle, Waterfall, Cliff, Hero Character & Wolf Dog, Tree) -->
+            <div class="relative w-full rounded-3xl overflow-visible select-none">
+              <svg viewBox="0 0 680 420" class="w-full h-auto drop-shadow-sm" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <!-- Voxel Clouds -->
+                <g class="animate-float-slow opacity-95">
+                  <rect x="60" y="30" width="90" height="22" fill="#FFFFFF"/>
+                  <rect x="80" y="18" width="50" height="14" fill="#FFFFFF"/>
+                  <rect x="260" y="45" width="110" height="24" fill="#FFFFFF"/>
+                  <rect x="285" y="32" width="60" height="15" fill="#FFFFFF"/>
+                </g>
+
+                <!-- Distant Voxel Mountain & Castle -->
+                <g opacity="0.92">
+                  <!-- Mountain Cliffs -->
+                  <rect x="110" y="160" width="210" height="160" fill="#8DAE8E"/>
+                  <rect x="130" y="135" width="160" height="40" fill="#7D9E7E"/>
+                  <rect x="110" y="152" width="210" height="12" fill="#7CB342"/>
+                  
+                  <!-- Voxel Castle Towers -->
+                  <rect x="155" y="95" width="28" height="45" fill="#D7CCC8"/>
+                  <polygon points="152,95 169,75 186,95" fill="#B57A4E"/>
+                  <rect x="190" y="75" width="38" height="65" fill="#EFEBE9"/>
+                  <polygon points="186,75 209,50 232,75" fill="#C67D4B"/>
+                  <!-- Castle Flag -->
+                  <rect x="208" y="36" width="2" height="16" fill="#5D4037"/>
+                  <rect x="210" y="36" width="12" height="7" fill="#FF7043"/>
+                  <rect x="234" y="102" width="24" height="38" fill="#D7CCC8"/>
+                  <polygon points="231,102 246,84 261,102" fill="#B57A4E"/>
+
+                  <!-- Waterfall -->
+                  <rect x="198" y="162" width="26" height="130" fill="#64B5F6"/>
+                  <rect x="204" y="162" width="8" height="130" fill="#BBDEFB"/>
+                  <!-- River Basin -->
+                  <ellipse cx="215" cy="300" rx="115" ry="26" fill="#4FC3F7"/>
+                  <ellipse cx="215" cy="300" rx="85" ry="16" fill="#81D4FA"/>
+                </g>
+
+                <!-- Background Voxel Trees -->
+                <g>
+                  <rect x="315" y="255" width="10" height="25" fill="#6D4C41"/>
+                  <rect x="302" y="232" width="36" height="24" fill="#689F38"/>
+                  <rect x="308" y="220" width="24" height="14" fill="#8BC34A"/>
+
+                  <rect x="85" y="265" width="12" height="28" fill="#6D4C41"/>
+                  <rect x="70" y="240" width="42" height="26" fill="#558B2F"/>
+                  <rect x="78" y="228" width="26" height="14" fill="#7CB342"/>
+                </g>
+
+                <!-- Foreground Right Voxel Tree -->
+                <g>
+                  <!-- Trunk -->
+                  <rect x="575" y="90" width="36" height="170" fill="#6D4C41"/>
+                  <rect x="583" y="90" width="12" height="170" fill="#8D6E63"/>
+                  <!-- Leaf Canopy -->
+                  <rect x="475" y="10" width="195" height="65" fill="#7CB342"/>
+                  <rect x="455" y="35" width="215" height="55" fill="#689F38"/>
+                  <rect x="495" y="0" width="150" height="30" fill="#9CCC65"/>
+                  <rect x="510" y="75" width="130" height="30" fill="#558B2F"/>
+                </g>
+
+                <!-- Foreground Grass & Dirt Cliff -->
+                <g>
+                  <!-- Dirt Blocks -->
+                  <rect x="370" y="255" width="300" height="135" fill="#9C663B"/>
+                  <rect x="410" y="275" width="45" height="35" fill="#82522D"/>
+                  <rect x="500" y="295" width="55" height="40" fill="#B57A4E"/>
+                  <rect x="585" y="268" width="50" height="45" fill="#7D4E2B"/>
+                  <rect x="445" y="330" width="60" height="35" fill="#7D4E2B"/>
+                  <!-- Top Grass Layer -->
+                  <rect x="365" y="242" width="305" height="18" fill="#7CB342"/>
+                  <rect x="365" y="242" width="305" height="7" fill="#8BC34A"/>
+                  <!-- Grass Overhang Pixels -->
+                  <rect x="380" y="260" width="18" height="8" fill="#689F38"/>
+                  <rect x="435" y="260" width="24" height="10" fill="#689F38"/>
+                  <rect x="520" y="260" width="22" height="7" fill="#689F38"/>
+                  <rect x="610" y="260" width="28" height="9" fill="#689F38"/>
+                </g>
+
+                <!-- Voxel Hero Character Sitting on Cliff Edge -->
+                <g transform="translate(455, 162)">
+                  <!-- Legs dangling over edge -->
+                  <rect x="2" y="64" width="16" height="22" fill="#3949AB"/>
+                  <rect x="20" y="64" width="16" height="22" fill="#303F9F"/>
+                  <!-- Torso (Cyan Tunic) -->
+                  <rect x="4" y="30" width="30" height="36" fill="#26C6DA"/>
+                  <!-- Red Cape -->
+                  <polygon points="10,32 34,32 52,76 24,78" fill="#E53935"/>
+                  <polygon points="18,32 34,32 52,76 38,76" fill="#C62828"/>
+                  <!-- Arm -->
+                  <rect x="0" y="34" width="10" height="24" fill="#D7A17C"/>
+                  <!-- Head & Hair -->
+                  <rect x="6" y="4" width="26" height="26" fill="#D7A17C"/>
+                  <rect x="6" y="2" width="26" height="14" fill="#4E342E"/>
+                  <rect x="22" y="12" width="10" height="14" fill="#4E342E"/>
+                </g>
+
+                <!-- Voxel White Wolf / Dog Companion Sitting Next to Hero -->
+                <g transform="translate(525, 188)">
+                  <!-- Tail -->
+                  <rect x="34" y="42" width="14" height="8" fill="#E0E0E0"/>
+                  <!-- Body -->
+                  <rect x="12" y="28" width="24" height="26" fill="#F5F5F5"/>
+                  <!-- Front Legs -->
+                  <rect x="8" y="34" width="8" height="20" fill="#EEEEEE"/>
+                  <!-- Head & Ears -->
+                  <rect x="4" y="10" width="22" height="20" fill="#FFFFFF"/>
+                  <rect x="2" y="18" width="10" height="8" fill="#E0E0E0"/>
+                  <rect x="2" y="18" width="4" height="4" fill="#212121"/>
+                  <rect x="8" y="4" width="6" height="6" fill="#E0E0E0"/>
+                  <rect x="18" y="4" width="6" height="6" fill="#E0E0E0"/>
+                  <!-- Red Collar -->
+                  <rect x="6" y="28" width="20" height="4" fill="#E53935"/>
+                </g>
+
+                <!-- Small Voxel Flower on Foreground -->
+                <g transform="translate(585, 315)">
+                  <rect x="10" y="14" width="4" height="16" fill="#558B2F"/>
+                  <rect x="4" y="4" width="16" height="12" fill="#FFFFFF"/>
+                  <rect x="9" y="7" width="6" height="6" fill="#FFD54F"/>
+                </g>
+              </svg>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Organic Wave Section Divider (Hero -> About Section) -->
+      <div class="absolute bottom-0 inset-x-0 overflow-hidden leading-none pointer-events-none">
+        <svg viewBox="0 0 1440 90" class="w-full h-10 sm:h-16 preserve-3d" preserveAspectRatio="none">
+          <path d="M0,45 C320,95 640,0 960,45 C1180,75 1340,55 1440,35 L1440,90 L0,90 Z" fill="#FAF8F5"></path>
+        </svg>
+      </div>
+    </div>
+
+    <!-- ==================== 2. ABOUT ME SECTION ==================== -->
+    <section id="about" class="relative py-14 sm:py-20 px-5 sm:px-10 max-w-6xl mx-auto">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+        
+        <!-- Left (55% -> 7 cols): Voxel Cozy Cabin Card + Overlapping Creeper Card -->
+        <div class="lg:col-span-7 relative pb-8 pr-4 sm:pr-10">
+          <!-- Main Voxel Cozy Cabin Card -->
+          <div class="rounded-[24px] overflow-hidden shadow-soft-card border-4 border-white bg-[#A7D8FF] aspect-[16/10] relative group">
+            <svg viewBox="0 0 560 350" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105" fill="none">
+              <!-- Sunset/Pastel Sky -->
+              <rect width="560" height="350" fill="url(#cabinSky)"/>
+              <defs>
+                <linearGradient id="cabinSky" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0%" stop-color="#90CAF9"/>
+                  <stop offset="65%" stop-color="#E1F5FE"/>
+                  <stop offset="100%" stop-color="#FFF9C4"/>
+                </linearGradient>
+              </defs>
+
+              <!-- Clouds -->
+              <rect x="330" y="45" width="120" height="24" fill="#FFFFFF" opacity="0.9"/>
+              <rect x="360" y="30" width="60" height="18" fill="#FFFFFF" opacity="0.9"/>
+
+              <!-- Background Trees -->
+              <rect x="40" y="130" width="24" height="130" fill="#5D4037"/>
+              <rect x="0" y="50" width="120" height="95" fill="#558B2F"/>
+              <rect x="20" y="30" width="90" height="35" fill="#689F38"/>
+
+              <!-- Voxel Wooden Cabin -->
+              <g transform="translate(115, 75)">
+                <!-- Stone Base -->
+                <rect x="35" y="145" width="190" height="45" fill="#9E9E9E"/>
+                <rect x="55" y="155" width="30" height="20" fill="#757575"/>
+                <rect x="145" y="150" width="35" height="25" fill="#757575"/>
+                <!-- Wooden Walls -->
+                <rect x="40" y="80" width="180" height="70" fill="#A16B43"/>
+                <rect x="32" y="80" width="12" height="70" fill="#6D4C41"/>
+                <rect x="216" y="80" width="12" height="70" fill="#6D4C41"/>
+                <!-- Glowing Warm Windows -->
+                <rect x="65" y="102" width="34" height="30" fill="#FFB300"/>
+                <rect x="70" y="107" width="24" height="20" fill="#FFE082"/>
+                <rect x="160" y="102" width="34" height="30" fill="#FFB300"/>
+                <rect x="165" y="107" width="24" height="20" fill="#FFE082"/>
+                <!-- Wooden Door -->
+                <rect x="115" y="108" width="30" height="42" fill="#5D4037"/>
+                <rect x="137" y="128" width="4" height="4" fill="#FFD54F"/>
+                <!-- Stepped Voxel Gable Roof -->
+                <polygon points="15,85 130,10 245,85 230,95 130,28 30,95" fill="#546E7A"/>
+                <polygon points="25,85 130,18 235,85 225,92 130,32 35,92" fill="#78909C"/>
+              </g>
+
+              <!-- Wooden Fence & Glowing Lantern Post -->
+              <g transform="translate(360, 165)">
+                <rect x="35" y="0" width="12" height="105" fill="#6D4C41"/>
+                <rect x="10" y="8" width="45" height="10" fill="#6D4C41"/>
+                <!-- Hanging Lantern -->
+                <rect x="14" y="18" width="4" height="10" fill="#37474F"/>
+                <rect x="8" y="28" width="16" height="22" fill="#FFA000"/>
+                <rect x="11" y="31" width="10" height="16" fill="#FFF59D"/>
+              </g>
+
+              <!-- Lush Flower Meadow Foreground -->
+              <rect x="0" y="260" width="560" height="90" fill="#7CB342"/>
+              <rect x="0" y="260" width="560" height="18" fill="#8BC34A"/>
+              <!-- White & Yellow Pixel Flowers -->
+              <g fill="#FFFFFF">
+                <rect x="65" y="275" width="12" height="10"/>
+                <rect x="145" y="295" width="14" height="10"/>
+                <rect x="240" y="280" width="12" height="10"/>
+                <rect x="310" y="305" width="14" height="10"/>
+              </g>
+              <g fill="#FFD54F">
+                <rect x="69" y="278" width="4" height="4"/>
+                <rect x="150" y="298" width="4" height="4"/>
+                <rect x="244" y="283" width="4" height="4"/>
+                <rect x="315" y="308" width="4" height="4"/>
+              </g>
+            </svg>
+          </div>
+
+          <!-- Decorative 3 Pixel Leaves above Creeper Card -->
+          <svg class="w-10 h-10 text-primary-green/35 absolute bottom-32 right-24 sm:right-32 crisp-edges pointer-events-none" viewBox="0 0 24 24" fill="currentColor">
+            <rect x="4" y="12" width="5" height="5"/>
+            <rect x="10" y="5" width="5" height="7"/>
+            <rect x="16" y="13" width="5" height="5"/>
+          </svg>
+
+          <!-- Overlapping Inset Card: Voxel Creeper Close-up -->
+          <div class="w-36 h-32 sm:w-44 sm:h-40 rounded-[20px] overflow-hidden border-[5px] border-surface-light shadow-soft-card bg-[#8BC34A] absolute bottom-0 right-0 sm:right-4 transition-transform duration-300 hover:scale-105">
+            <svg viewBox="0 0 160 150" class="w-full h-full crisp-edges" fill="none">
+              <!-- Soft Green Bokeh Background -->
+              <rect width="160" height="150" fill="#9CCC65"/>
+              <rect x="0" y="0" width="160" height="55" fill="#C5E1A5" opacity="0.6"/>
+              
+              <!-- Voxel Creeper Head & Body -->
+              <g transform="translate(42, 26)">
+                <!-- Body -->
+                <rect x="14" y="64" width="48" height="60" fill="#558B2F"/>
+                <!-- Head -->
+                <rect x="4" y="4" width="68" height="64" fill="#689F38"/>
+                <!-- Voxel Texture Patches -->
+                <rect x="8" y="8" width="14" height="14" fill="#7CB342"/>
+                <rect x="52" y="12" width="14" height="12" fill="#558B2F"/>
+                <rect x="12" y="48" width="12" height="12" fill="#8BC34A"/>
+                <!-- Iconic Creeper Face -->
+                <!-- Eyes -->
+                <rect x="16" y="20" width="14" height="14" fill="#1B2613"/>
+                <rect x="46" y="20" width="14" height="14" fill="#1B2613"/>
+                <!-- Nose / Mouth -->
+                <rect x="30" y="34" width="16" height="12" fill="#1B2613"/>
+                <rect x="22" y="40" width="32" height="14" fill="#1B2613"/>
+                <rect x="22" y="54" width="10" height="8" fill="#1B2613"/>
+                <rect x="44" y="54" width="10" height="8" fill="#1B2613"/>
+              </g>
+
+              <!-- Foreground Grass Blades -->
+              <rect x="14" y="115" width="10" height="35" fill="#7CB342"/>
+              <rect x="128" y="110" width="12" height="40" fill="#689F38"/>
+            </svg>
+          </div>
+        </div>
+
+        <!-- Right (45% -> 5 cols): About Text & Pixel Pickaxe Watermark -->
+        <div class="lg:col-span-5 relative">
+          <!-- Decorative Pixel Pickaxe Watermark in Background -->
+          <svg class="w-40 h-40 text-earth-brown/15 absolute -right-4 top-2 pointer-events-none crisp-edges" viewBox="0 0 16 16" fill="currentColor">
+            <!-- Pickaxe Head -->
+            <rect x="4" y="2" width="6" height="2"/>
+            <rect x="10" y="3" width="2" height="2"/>
+            <rect x="12" y="5" width="2" height="6"/>
+            <rect x="2" y="3" width="2" height="2"/>
+            <!-- Pickaxe Handle -->
+            <rect x="9" y="5" width="2" height="2"/>
+            <rect x="7" y="7" width="2" height="2"/>
+            <rect x="5" y="9" width="2" height="2"/>
+            <rect x="3" y="11" width="2" height="2"/>
+            <rect x="1" y="13" width="2" height="2"/>
+          </svg>
+
+          <p class="text-[11px] font-semibold tracking-[0.16em] uppercase text-text-secondary mb-2.5">
+            ABOUT ME
+          </p>
+
+          <h2 class="font-pixel-display text-[32px] sm:text-[38px] leading-[1.2] text-text-primary mb-4">
+            A Creative<br/>Builder
+          </h2>
+
+          <p class="text-[15px] leading-[1.65] text-text-secondary mb-6 max-w-md">
+            Designing, developing and bringing ideas to life, one block at a time. Combining structured architecture with playful interactive details.
+          </p>
+
+          <button onclick="openAboutModal()" class="group inline-flex items-center gap-2 text-[14px] font-medium text-text-primary border-b border-text-primary pb-1 hover:text-primary-dark hover:border-primary-dark transition-colors">
+            <span>Know More</span>
+            <span class="transition-transform duration-200 group-hover:translate-x-1">→</span>
+          </button>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ==================== 3. FEATURED PROJECTS SECTION ==================== -->
+    <section id="projects" class="py-10 sm:py-14 px-5 sm:px-10 max-w-6xl mx-auto">
+      
+      <!-- Section Divider Header -->
+      <div class="flex items-center justify-center gap-4 sm:gap-6 mb-9">
+        <div class="h-[1px] bg-border-subtle flex-1 max-w-[160px]"></div>
+        <h3 class="text-[12px] sm:text-[13px] font-bold tracking-[0.18em] uppercase text-text-primary text-center">
+          FEATURED PROJECTS
+        </h3>
+        <div class="h-[1px] bg-border-subtle flex-1 max-w-[160px]"></div>
+      </div>
+
+      <!-- Projects Carousel Wrapper -->
+      <div class="relative">
+        <div id="projects-track" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5 transition-all duration-300">
+          
+          <!-- Project Card 1: Windmill Meadow -->
+          <article onclick="openProjectModal(0)" class="group cursor-pointer rounded-[20px] overflow-hidden shadow-soft-card bg-white border border-white transition-all duration-300 hover:-translate-y-1.5">
+            <div class="aspect-[16/11] relative overflow-hidden bg-[#E3F2FD]">
+              <svg viewBox="0 0 320 220" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105" fill="none">
+                <rect width="320" height="220" fill="#B3E5FC"/>
+                <rect x="40" y="30" width="70" height="16" fill="#FFFFFF" opacity="0.9"/>
+                <rect x="210" y="42" width="80" height="18" fill="#FFFFFF" opacity="0.9"/>
+                <!-- Windmill Tower -->
+                <rect x="145" y="75" width="44" height="95" fill="#D7CCC8"/>
+                <polygon points="140,75 167,48 194,75" fill="#8D6E63"/>
+                <!-- Windmill Blades -->
+                <g stroke="#5D4037" stroke-width="6">
+                  <line x1="167" y1="88" x2="115" y2="36"/>
+                  <line x1="167" y1="88" x2="219" y2="140"/>
+                  <line x1="167" y1="88" x2="219" y2="36"/>
+                  <line x1="167" y1="88" x2="115" y2="140"/>
+                </g>
+                <rect x="115" y="42" width="22" height="28" fill="#FFF8E1" opacity="0.9"/>
+                <rect x="195" y="42" width="22" height="28" fill="#FFF8E1" opacity="0.9"/>
+                <rect x="115" y="108" width="22" height="28" fill="#FFF8E1" opacity="0.9"/>
+                <rect x="195" y="108" width="22" height="28" fill="#FFF8E1" opacity="0.9"/>
+                <!-- Golden Wheat Field -->
+                <rect x="0" y="160" width="320" height="60" fill="#FBC02D"/>
+                <rect x="0" y="160" width="320" height="16" fill="#FDD835"/>
+                <rect x="35" y="150" width="8" height="35" fill="#6D4C41"/>
+                <rect x="33" y="142" width="12" height="10" fill="#FFA000"/>
+              </svg>
+              <div class="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity flex items-end p-4">
+                <span class="text-white text-xs font-medium">Golden Harvest Engine ↗</span>
+              </div>
+            </div>
+          </article>
+
+          <!-- Project Card 2: Snowy Alpine Peaks -->
+          <article onclick="openProjectModal(1)" class="group cursor-pointer rounded-[20px] overflow-hidden shadow-soft-card bg-white border border-white transition-all duration-300 hover:-translate-y-1.5">
+            <div class="aspect-[16/11] relative overflow-hidden bg-[#BBDEFB]">
+              <svg viewBox="0 0 320 220" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105" fill="none">
+                <rect width="320" height="220" fill="#90CAF9"/>
+                <!-- Voxel Snow Mountain -->
+                <polygon points="50,175 155,45 260,175" fill="#546E7A"/>
+                <polygon points="105,108 155,45 205,108 185,120 155,95 125,120" fill="#FFFFFF"/>
+                <!-- Snow Ground -->
+                <rect x="0" y="165" width="320" height="55" fill="#ECEFF1"/>
+                <rect x="0" y="165" width="320" height="12" fill="#FFFFFF"/>
+                <!-- Frosted Pine Trees -->
+                <polygon points="45,165 65,115 85,165" fill="#2E7D32"/>
+                <polygon points="52,140 65,115 78,140" fill="#FFFFFF"/>
+                <polygon points="225,165 245,120 265,165" fill="#2E7D32"/>
+                <polygon points="232,142 245,120 258,142" fill="#FFFFFF"/>
+              </svg>
+              <div class="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity flex items-end p-4">
+                <span class="text-white text-xs font-medium">FrostPeak Weather Sim ↗</span>
+              </div>
+            </div>
+          </article>
+
+          <!-- Project Card 3: Sakura Blossom Lake -->
+          <article onclick="openProjectModal(2)" class="group cursor-pointer rounded-[20px] overflow-hidden shadow-soft-card bg-white border border-white transition-all duration-300 hover:-translate-y-1.5">
+            <div class="aspect-[16/11] relative overflow-hidden bg-[#E1F5FE]">
+              <svg viewBox="0 0 320 220" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105" fill="none">
+                <rect width="320" height="220" fill="#B3E5FC"/>
+                <!-- Island Base -->
+                <rect x="75" y="135" width="170" height="24" fill="#7CB342"/>
+                <!-- Cherry Blossom Tree Trunk -->
+                <rect x="148" y="95" width="22" height="45" fill="#5D4037"/>
+                <!-- Pink Sakura Voxel Canopy -->
+                <rect x="95" y="45" width="130" height="45" fill="#F48FB1"/>
+                <rect x="115" y="28" width="90" height="25" fill="#F8BBD0"/>
+                <rect x="85" y="65" width="40" height="25" fill="#EC407A"/>
+                <rect x="195" y="62" width="40" height="25" fill="#F06292"/>
+                <!-- Lake Reflection -->
+                <rect x="0" y="158" width="320" height="62" fill="#4FC3F7"/>
+                <rect x="105" y="172" width="110" height="18" fill="#F8BBD0" opacity="0.65"/>
+              </svg>
+              <div class="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity flex items-end p-4">
+                <span class="text-white text-xs font-medium">Sakura Shader Pack ↗</span>
+              </div>
+            </div>
+          </article>
+
+          <!-- Project Card 4: Nether Lava Cavern -->
+          <article onclick="openProjectModal(3)" class="group cursor-pointer rounded-[20px] overflow-hidden shadow-soft-card bg-white border border-white transition-all duration-300 hover:-translate-y-1.5">
+            <div class="aspect-[16/11] relative overflow-hidden bg-[#3E130B]">
+              <svg viewBox="0 0 320 220" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105" fill="none">
+                <rect width="320" height="220" fill="#4A150B"/>
+                <!-- Dark Basalt Pillars -->
+                <rect x="20" y="0" width="45" height="175" fill="#2B0B06"/>
+                <rect x="110" y="0" width="35" height="165" fill="#360E08"/>
+                <rect x="245" y="0" width="55" height="180" fill="#2B0B06"/>
+                <!-- Lava Falls -->
+                <rect x="175" y="25" width="18" height="145" fill="#FF6F00"/>
+                <rect x="180" y="25" width="8" height="145" fill="#FFD54F"/>
+                <rect x="82" y="65" width="10" height="105" fill="#FF8F00"/>
+                <!-- Glowing Lava Lake -->
+                <rect x="0" y="168" width="320" height="52" fill="#FF5722"/>
+                <rect x="25" y="178" width="95" height="14" fill="#FFB300"/>
+                <rect x="155" y="185" width="115" height="16" fill="#FFD54F"/>
+              </svg>
+              <div class="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity flex items-end p-4">
+                <span class="text-white text-xs font-medium">Nether Core Lighting ↗</span>
+              </div>
+            </div>
+          </article>
+
+        </div>
+
+        <!-- Floating Right Next Arrow Circle Button -->
+        <button id="next-project-btn" onclick="cycleProjects()" aria-label="Next Project" class="w-11 h-11 rounded-full bg-white text-text-primary shadow-circle-btn border border-border-subtle flex items-center justify-center absolute -right-2 sm:-right-5 top-1/2 -translate-y-1/2 hover:bg-primary-dark hover:text-white hover:border-primary-dark transition-all z-20">
+          <span class="text-lg leading-none">→</span>
+        </button>
+      </div>
+
+      <!-- Pagination Dots Indicator -->
+      <div class="flex items-center justify-center gap-2 mt-6">
+        <span class="project-dot w-2.5 h-2.5 rounded-full bg-primary-green transition-all"></span>
+        <span class="project-dot w-2 h-2 rounded-full bg-border-subtle transition-all"></span>
+        <span class="project-dot w-2 h-2 rounded-full bg-border-subtle transition-all"></span>
+        <span class="project-dot w-2 h-2 rounded-full bg-border-subtle transition-all"></span>
+      </div>
+    </section>
+
+    <!-- ==================== 4. FOOTER QUOTE BANNER ==================== -->
+    <footer id="journal" class="relative pt-10 sm:pt-16 overflow-hidden">
+      <div class="max-w-6xl mx-auto px-5 sm:px-10 relative z-20">
+        <div class="max-w-md pt-4 pb-12 sm:pb-20">
+          <!-- Pixel Double Quote Mark (“) -->
+          <svg class="w-9 h-9 text-primary-green mb-2 crisp-edges" viewBox="0 0 24 24" fill="currentColor">
+            <rect x="3" y="5" width="6" height="6"/>
+            <rect x="3" y="11" width="3" height="4"/>
+            <rect x="13" y="5" width="6" height="6"/>
+            <rect x="13" y="11" width="3" height="4"/>
+          </svg>
+
+          <blockquote class="font-pixel-display text-[22px] sm:text-[26px] leading-[1.38] text-text-primary">
+            Build small ideas into<br/>
+            big worlds. <span class="inline-block w-8 h-[2px] bg-text-primary/60 align-middle ml-1"></span>
+          </blockquote>
+        </div>
+      </div>
+
+      <!-- Full-Width Voxel Alpine & Meadow Panorama Illustration -->
+      <div class="relative w-full -mt-12 sm:-mt-28 pointer-events-none select-none">
+        <svg viewBox="0 0 1200 280" class="w-full h-auto block" fill="none" preserveAspectRatio="xMidYMax slice">
+          <!-- Distant Snow-Capped Voxel Mountain Range -->
+          <polygon points="480,220 790,35 1100,220" fill="#78909C"/>
+          <polygon points="645,123 790,35 935,123 895,145 845,115 790,150 735,115 685,145" fill="#FFFFFF"/>
+          
+          <polygon points="280,230 510,95 720,230" fill="#90A4AE"/>
+          <polygon points="415,151 510,95 605,151 575,168 510,140 445,168" fill="#F5F7FA"/>
+
+          <!-- Rolling Green Hills -->
+          <rect x="0" y="210" width="1200" height="70" fill="#7CB342"/>
+          <rect x="0" y="210" width="1200" height="14" fill="#8BC34A"/>
+
+          <!-- Voxel Trees Along Valley -->
+          <g>
+            <rect x="615" y="190" width="12" height="30" fill="#6D4C41"/>
+            <rect x="598" y="162" width="46" height="30" fill="#689F38"/>
+            <rect x="606" y="148" width="30" height="16" fill="#8BC34A"/>
+
+            <rect x="860" y="175" width="16" height="45" fill="#5D4037"/>
+            <rect x="835" y="135" width="66" height="42" fill="#558B2F"/>
+            <rect x="845" y="118" width="46" height="20" fill="#7CB342"/>
+
+            <rect x="1040" y="160" width="22" height="65" fill="#5D4037"/>
+            <rect x="995" y="105" width="110" height="58" fill="#689F38"/>
+            <rect x="1015" y="85" width="70" height="25" fill="#8BC34A"/>
+          </g>
+
+          <!-- Foreground Dirt Edge -->
+          <rect x="0" y="255" width="1200" height="25" fill="#9C663B"/>
+          <rect x="820" y="255" width="380" height="25" fill="#82522D"/>
+        </svg>
+      </div>
+
+      <!-- Subtle Copyright & Quick Links Bar -->
+      <div id="contact" class="bg-primary-dark text-white/90 text-xs px-6 sm:px-10 py-3.5 flex flex-col sm:flex-row items-center justify-between gap-2">
+        <p>© 2026 Blockfolio. Crafted with voxel precision & modern web standards.</p>
+        <div class="flex items-center gap-5">
+          <button onclick="openContactModal()" class="hover:text-white underline underline-offset-4">Start a Project</button>
+          <a href="#home" class="hover:text-white">Back to Top ↑</a>
+        </div>
+      </div>
+    </footer>
+
+  </main>
+
+  <!-- ==================== INTERACTIVE MODALS (No alert() used) ==================== -->
+
+  <!-- Project Detail Modal -->
+  <div id="project-modal" class="fixed inset-0 bg-text-primary/50 backdrop-blur-sm z-50 hidden items-center justify-center p-4">
+    <div class="bg-surface-light rounded-[24px] max-w-lg w-full p-6 sm:p-8 shadow-frame border border-white relative animate-fade-in">
+      <button onclick="closeModal('project-modal')" class="w-9 h-9 rounded-full bg-white border border-border-subtle flex items-center justify-center text-text-primary hover:bg-primary-dark hover:text-white transition absolute top-5 right-5">✕</button>
+      <span id="modal-tag" class="text-[11px] font-semibold tracking-[0.15em] uppercase text-primary-green">VOXEL ARCHITECTURE</span>
+      <h3 id="modal-title" class="font-pixel-display text-2xl text-text-primary mt-1 mb-3">Project Title</h3>
+      <p id="modal-desc" class="text-sm text-text-secondary leading-relaxed mb-5">Project description goes here.</p>
+      <div class="flex flex-wrap gap-2 mb-6" id="modal-stack"></div>
+      <div class="flex justify-end gap-3">
+        <button onclick="closeModal('project-modal')" class="px-5 py-2.5 rounded-full border border-primary-green text-sm font-medium text-text-primary hover:bg-primary-green/10 transition">Close</button>
+        <button onclick="closeModal('project-modal'); openContactModal();" class="px-5 py-2.5 rounded-full bg-primary-dark text-white text-sm font-medium hover:bg-primary-hover transition">Request Case Study →</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Watch Reel Modal -->
+  <div id="reel-modal" class="fixed inset-0 bg-text-primary/60 backdrop-blur-sm z-50 hidden items-center justify-center p-4">
+    <div class="bg-surface-light rounded-[24px] max-w-2xl w-full p-6 shadow-frame border border-white relative">
+      <div class="flex items-center justify-between mb-4">
+        <span class="font-pixel-display text-lg text-text-primary">Blockfolio — 2026 Showreel</span>
+        <button onclick="closeModal('reel-modal')" class="w-9 h-9 rounded-full bg-white border border-border-subtle flex items-center justify-center hover:bg-primary-dark hover:text-white transition">✕</button>
+      </div>
+      <div class="aspect-video rounded-2xl bg-gradient-to-br from-[#A7D8FF] via-[#6BAF5D] to-[#5D8A3C] flex flex-col items-center justify-center text-white p-6 text-center relative overflow-hidden">
+        <div class="w-16 h-16 rounded-full bg-white/25 backdrop-blur-md flex items-center justify-center mb-3 animate-pulse">
+          <span class="text-2xl">▶</span>
+        </div>
+        <p class="font-pixel-display text-xl mb-1">Interactive Voxel Engine Demo</p>
+        <p class="text-xs text-white/90 max-w-md">Real-time WebGL block lighting, procedural terrain generation, and playful UI micro-interactions.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Contact / Let's Build Modal -->
+  <div id="contact-modal" class="fixed inset-0 bg-text-primary/50 backdrop-blur-sm z-50 hidden items-center justify-center p-4">
+    <div class="bg-surface-light rounded-[24px] max-w-md w-full p-6 sm:p-8 shadow-frame border border-white relative">
+      <button onclick="closeModal('contact-modal')" class="w-9 h-9 rounded-full bg-white border border-border-subtle flex items-center justify-center text-text-primary hover:bg-primary-dark hover:text-white transition absolute top-5 right-5">✕</button>
+      <p class="text-[11px] font-semibold tracking-[0.15em] uppercase text-primary-green mb-1">START A COLLABORATION</p>
+      <h3 class="font-pixel-display text-2xl text-text-primary mb-4">Let's Build Together</h3>
+      <form id="contact-form" onsubmit="handleContactSubmit(event)" class="space-y-4">
+        <div>
+          <label class="block text-xs font-medium text-text-secondary mb-1">Your Name</label>
+          <input type="text" required placeholder="Alex Builder" class="w-full px-4 py-2.5 rounded-xl bg-white border border-border-subtle text-sm focus:outline-none focus:border-primary-green"/>
+        </div>
+        <div>
+          <label class="block text-xs font-medium text-text-secondary mb-1">Email Address</label>
+          <input type="email" required placeholder="alex@blockfolio.dev" class="w-full px-4 py-2.5 rounded-xl bg-white border border-border-subtle text-sm focus:outline-none focus:border-primary-green"/>
+        </div>
+        <div>
+          <label class="block text-xs font-medium text-text-secondary mb-1">Project Idea</label>
+          <textarea rows="3" required placeholder="Tell me about the world you want to create..." class="w-full px-4 py-2.5 rounded-xl bg-white border border-border-subtle text-sm focus:outline-none focus:border-primary-green"></textarea>
+        </div>
+        <button type="submit" class="w-full py-3 rounded-full bg-primary-dark hover:bg-primary-hover text-white text-sm font-medium transition shadow-sm">
+          Send Blueprint ↗
+        </button>
+      </form>
+      <div id="contact-success" class="hidden text-center py-6">
+        <div class="w-12 h-12 rounded-full bg-primary-green/20 text-primary-dark flex items-center justify-center mx-auto mb-3 text-xl">✓</div>
+        <p class="font-pixel-display text-lg text-text-primary mb-1">Blueprint Received!</p>
+        <p class="text-xs text-text-secondary">Thank you for reaching out. I'll reply within 24 hours.</p>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // Mobile Menu Toggle
+    const mobileBtn = document.getElementById('mobile-menu-btn');
+    const mobileMenu = document.getElementById('mobile-menu');
+    mobileBtn.addEventListener('click', () => {
+      mobileMenu.classList.toggle('hidden');
+    });
+
+    // Featured Projects Data
+    const projectsData = [
+      {
+        tag: 'ENVIRONMENT & SIMULATION',
+        title: 'Golden Harvest Windmill',
+        desc: 'Procedural wheat field physics and dynamic wind-driven voxel windmill mechanics built for interactive web experiences.',
+        stack: ['Three.js', 'Custom Shaders', 'Tailwind CSS']
+      },
+      {
+        tag: 'TERRAIN GENERATION',
+        title: 'FrostPeak Alpine Biomes',
+        desc: 'Multi-layered noise terrain generator producing snow-capped peaks, frosted pine clusters, and real-time snowfall particles.',
+        stack: ['WebGL', 'Perlin Noise', 'TypeScript']
+      },
+      {
+        tag: 'LIGHTING & REFLECTIONS',
+        title: 'Sakura Blossom Sanctuary',
+        desc: 'Serene water reflection shader study paired with falling cherry blossom petals and soft pastel color grading.',
+        stack: ['GLSL', 'React', 'Framer Motion']
+      },
+      {
+        tag: 'VOLUMETRIC LIGHTING',
+        title: 'Nether Core Caverns',
+        desc: 'High-contrast subterranean lighting system simulating glowing magma rivers, basalt columns, and ambient ember particles.',
+        stack: ['Three.js', 'Post-Processing', 'UI Design']
+      }
+    ];
+
+    let activeDotIndex = 0;
+    function cycleProjects() {
+      const dots = document.querySelectorAll('.project-dot');
+      dots[activeDotIndex].classList.remove('bg-primary-green', 'w-2.5', 'h-2.5');
+      dots[activeDotIndex].classList.add('bg-border-subtle', 'w-2', 'h-2');
+      
+      activeDotIndex = (activeDotIndex + 1) % dots.length;
+      
+      dots[activeDotIndex].classList.remove('bg-border-subtle', 'w-2', 'h-2');
+      dots[activeDotIndex].classList.add('bg-primary-green', 'w-2.5', 'h-2.5');
+
+      // Subtle card highlight pulse
+      const cards = document.querySelectorAll('#projects-track article');
+      cards.forEach(c => c.classList.remove('ring-2', 'ring-primary-green'));
+      cards[activeDotIndex].classList.add('ring-2', 'ring-primary-green');
+    }
+
+    function openProjectModal(index) {
+      const project = projectsData[index];
+      document.getElementById('modal-tag').textContent = project.tag;
+      document.getElementById('modal-title').textContent = project.title;
+      document.getElementById('modal-desc').textContent = project.desc;
+      
+      const stackContainer = document.getElementById('modal-stack');
+      stackContainer.innerHTML = project.stack.map(tech => 
+        `<span class="px-3 py-1 rounded-full bg-bg-cream text-text-primary text-xs font-medium">${tech}</span>`
+      ).join('');
+
+      const modal = document.getElementById('project-modal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function openAboutModal() {
+      openProjectModal(0);
+      document.getElementById('modal-tag').textContent = 'ABOUT BLOCKFOLIO';
+      document.getElementById('modal-title').textContent = 'Crafting Digital Worlds';
+      document.getElementById('modal-desc').textContent = 'I specialize in bridging playful 3D voxel aesthetics with clean, accessible web interfaces. Every component is built block by block for performance and delight.';
+    }
+
+    function openReelModal() {
+      const modal = document.getElementById('reel-modal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function openContactModal() {
+      document.getElementById('contact-form').classList.remove('hidden');
+      document.getElementById('contact-success').classList.add('hidden');
+      const modal = document.getElementById('contact-modal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function closeModal(id) {
+      const modal = document.getElementById(id);
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    function handleContactSubmit(e) {
+      e.preventDefault();
+      document.getElementById('contact-form').classList.add('hidden');
+      document.getElementById('contact-success').classList.remove('hidden');
+    }
+  </script>
+</body>
+</html>
